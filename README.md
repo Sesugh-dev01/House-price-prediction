@@ -1,5 +1,10 @@
 # House Price Prediction 🏠
 
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange?logo=scikitlearn&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![View notebook](https://img.shields.io/badge/notebook-nbviewer-F37726?logo=jupyter&logoColor=white)](https://nbviewer.org/github/Sesugh-dev01/house-price-prediction/blob/main/notebooks/house-price-prediction.ipynb)
+
 Predicting residential house sale prices from property characteristics — size,
 quality, year built, number of bathrooms, and more — using regression models in
 scikit-learn.
@@ -123,3 +128,16 @@ jupyter notebook notebooks/house-price-prediction.ipynb
 ## Tech stack
 
 Python · pandas · NumPy · scikit-learn · Matplotlib · Seaborn · Jupyter
+
+## Data
+
+The dataset is the **Ames Housing** data from the Kaggle competition
+[House Prices: Advanced Regression Techniques](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques)
+(file: `data/train.csv`). It is US data, so prices are in USD; figures in this
+project are labelled `£` for a UK audience but the underlying values are the
+original dollar amounts.
+
+## License
+
+Released under the [MIT License](LICENSE) — free to use, modify, and share with
+attribution.
