@@ -48,22 +48,23 @@ neighbourhood, etc.) and the target `SalePrice`.
 
 ## Results
 
-Models ranked by **5-fold cross-validated RMSE** (lower is better):
+Models ranked by **3-fold cross-validated RMSE** (lower is better):
 
 | Model              | CV RMSE (£)      | Holdout RMSE (£) | Holdout MAE (£) | Holdout R² |
 |--------------------|-----------------:|-----------------:|----------------:|-----------:|
-| **Gradient Boosting** | **29,464 ± 5,197** | 30,020 | 16,927 | 0.883 |
-| Random Forest      | 30,914 ± 4,511   | 29,740 | 17,490 | 0.885 |
-| Ridge              | 44,747 ± 31,763  | 25,059 | 16,416 | 0.918 |
-| Lasso              | 46,220 ± 34,443  | 25,156 | 16,332 | 0.917 |
-| Linear Regression  | 52,245 ± 39,672  | 22,740 | 14,899 | 0.933 |
+| **Gradient Boosting** | **27,337 ± 3,103** | 30,020 | 16,927 | 0.883 |
+| Random Forest      | 30,267 ± 3,385   | 29,964 | 17,713 | 0.883 |
+| Ridge              | 48,565 ± 28,014  | 25,059 | 16,416 | 0.918 |
+| Lasso              | 52,733 ± 34,276  | 25,156 | 16,332 | 0.917 |
+| Linear Regression  | 80,217 ± 67,924  | 22,740 | 14,899 | 0.933 |
 
 **Gradient Boosting** is the most reliable model. Although the linear models post
-lower error on this *single* holdout split, their cross-validation RMSE swings by
-±£30–40k between folds — they are unstable and over-sensitive to rare one-hot
-categories. The tree ensembles have far tighter CV spreads (±£5k), so they
-generalise more dependably. This is exactly why model selection here is driven by
-**cross-validation rather than a single train/test split**.
+lower error on this *single* holdout split, their cross-validation RMSE swings
+wildly between folds (Linear Regression: ±£68k) — they are unstable and
+over-sensitive to rare one-hot categories. The tree ensembles have far tighter CV
+spreads (±£3k), so they generalise more dependably. This is exactly why model
+selection here is driven by **cross-validation rather than a single train/test
+split**.
 
 On unseen data, the chosen model predicts sale prices within roughly **£17k on
 average (MAE)** and explains **~88% of price variance (R²)**.

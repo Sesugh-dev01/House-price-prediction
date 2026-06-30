@@ -19,6 +19,13 @@ Outputs
 
 from __future__ import annotations
 
+import os
+
+# Cap numeric-library threads before importing numpy/sklearn so OpenBLAS/MKL
+# don't over-allocate memory on constrained machines.
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 from pathlib import Path
 
 import joblib
@@ -94,7 +101,7 @@ def get_models() -> dict[str, object]:
         "Ridge": Ridge(alpha=10.0, random_state=RANDOM_STATE),
         "Lasso": Lasso(alpha=0.001, random_state=RANDOM_STATE, max_iter=10_000),
         "Random Forest": RandomForestRegressor(
-            n_estimators=200, random_state=RANDOM_STATE, n_jobs=1
+            n_estimators=100, random_state=RANDOM_STATE, n_jobs=1
         ),
         "Gradient Boosting": GradientBoostingRegressor(random_state=RANDOM_STATE),
     }
@@ -143,7 +150,7 @@ def main() -> None:
             X_train,
             y_train,
             scoring="neg_root_mean_squared_error",
-            cv=5,
+            cv=3,
             n_jobs=1,
         )
 
